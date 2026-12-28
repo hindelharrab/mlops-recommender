@@ -1,12 +1,7 @@
 # Data (géré par DVC)
-# On ignore le contenu des dossiers, mais pas les dossiers eux-mêmes
-data/raw/*
-!data/raw/.gitkeep
-# Dossier MovieLens : données ignorées, pointeurs DVC conservés
-!data/raw/ml-1m/
-data/raw/ml-1m/*
-!data/raw/ml-1m/*.dvc
-!data/raw/ml-1m/.gitignore
+# Dossier MovieLens : on ignore les données, pas le dossier ni les pointeurs .dvc
+data/raw/ml-1m/*.dat
+data/raw/ml-1m/README
 data/processed/*
 !data/processed/.gitkeep
 
