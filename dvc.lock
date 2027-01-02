@@ -43,18 +43,18 @@ stages:
       hash: md5
       md5: 5ce31ae12260db1bcd8d871afed7e72a
       size: 382
-    - path: data/processed/ratings_clean.csv
+    - path: data/features/interaction_features.parquet
       hash: md5
-      md5: aa638f8ec93f8611644f1bd1833d9136
-      size: 42248056
-    - path: data/processed/test.csv
+      md5: a6c4aba3d3c00a0f67d92cdb12443164
+      size: 6345910
+    - path: data/features/movie_features.parquet
       hash: md5
-      md5: 7f5be390596b5edaed8ce9ec7ba38a83
-      size: 10380541
-    - path: data/processed/train.csv
+      md5: 872daf227285f00840e23aa4011e672b
+      size: 139713
+    - path: data/features/user_features.parquet
       hash: md5
-      md5: 5126372de9799bf9f7cdf4e6fad06d24
-      size: 31867575
+      md5: 91fe803a7553d70611f75a6645d7075d
+      size: 286244
     - path: src/models/train.py
       hash: md5
       md5: e976daf056174090d42b0bd288275426
@@ -68,3 +68,47 @@ stages:
       hash: md5
       md5: 31d7528b350ee4c4fb5b9b7c496411f3
       size: 88916
+  validate:
+    cmd: python src/data/validate.py
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 5126372de9799bf9f7cdf4e6fad06d24
+      size: 31867575
+    - path: src/data/validate.py
+      hash: md5
+      md5: 0da30ae729e0a93f05b91f20b30a2288
+      size: 3496
+    outs:
+    - path: data/processed/validation_report.json
+      hash: md5
+      md5: 545fd5047b0f76af1b2108c345b3b13a
+      size: 1005
+  build_features:
+    cmd: python src/features/build_features.py
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 5126372de9799bf9f7cdf4e6fad06d24
+      size: 31867575
+    - path: src/features/build_features.py
+      hash: md5
+      md5: e854ad24f30890ba7ba9f210f1289800
+      size: 4229
+    outs:
+    - path: data/features/interaction_features.parquet
+      hash: md5
+      md5: a6c4aba3d3c00a0f67d92cdb12443164
+      size: 6345910
+    - path: data/features/metrics.json
+      hash: md5
+      md5: 396efddefdf7be1ba5d98579122e894c
+      size: 84
+    - path: data/features/movie_features.parquet
+      hash: md5
+      md5: 872daf227285f00840e23aa4011e672b
+      size: 139713
+    - path: data/features/user_features.parquet
+      hash: md5
+      md5: 91fe803a7553d70611f75a6645d7075d
+      size: 286244

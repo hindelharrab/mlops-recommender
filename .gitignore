@@ -29,3 +29,4 @@ __pycache__/
 # MLflow
 mlruns/
 mlflow.db
+feature_repo/data/
